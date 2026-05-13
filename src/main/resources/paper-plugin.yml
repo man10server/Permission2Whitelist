@@ -3,4 +3,4 @@ version: '${version}'
 main: red.man10.permission2whitelist.Permission2Whitelist
 api-version: '1.21'
 author: Man10
-description: Paper plugin scaffold.
+description: Restrict per-world access via permissions.
