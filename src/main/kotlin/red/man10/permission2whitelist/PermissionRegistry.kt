@@ -45,8 +45,22 @@ class PermissionRegistry {
     fun canAccess(player: Player, world: World): Boolean {
         if (player.isOp) return true
         if (player.hasPermission(BYPASS_PERMISSION)) return true
-        if (player.hasPermission(accessPermission(world.name))) return true
-        return false
+
+        val exact = accessPermission(world.name)
+        if (player.isPermissionSet(exact)) return player.hasPermission(exact)
+
+        val worldName = world.name.lowercase()
+        return player.effectivePermissions.any { info ->
+            info.value &&
+                info.permission.startsWith(ACCESS_PREFIX, ignoreCase = true) &&
+                globMatches(info.permission.substring(ACCESS_PREFIX.length).lowercase(), worldName)
+        }
+    }
+
+    private fun globMatches(pattern: String, worldName: String): Boolean {
+        if (!pattern.contains('*')) return pattern == worldName
+        val regex = pattern.split('*').joinToString(".*") { Regex.escape(it) }
+        return Regex("^$regex$").matches(worldName)
     }
 
     private fun register(name: String, description: String, default: PermissionDefault) {

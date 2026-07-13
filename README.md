@@ -6,11 +6,15 @@
 
 | パーミッション | デフォルト | 説明 |
 | --- | --- | --- |
-| `perm2whitelist.access.<world>` | OP | 指定したワールドへの入室を許可する。サーバー上に存在するワールドぶん自動生成される。 |
+| `perm2whitelist.access.<pattern>` | OP | 指定パターンに合致するワールドへの入室を許可する。存在するワールド名はサーバー上で自動生成される。 |
 | `perm2whitelist.bypass` | OP | 全ワールドのチェックを素通りする。 |
 | `perm2whitelist.admin` | OP | `/perm2whitelist` コマンドを実行できる。 |
 
 ワールド一覧はサーバー起動時と `WorldLoadEvent` / `WorldUnloadEvent` 発火時、および `/perm2whitelist reload` 実行時にパーミッション一覧へ反映されます。
+
+`<pattern>` ではワールド名と一致するか判定するパターンを使用できます。
+
+- `*` — 任意の0文字以上にマッチする（例: `test*` は `test`, `test1` など `test` で始まるワールド）
 
 ## コマンド
 
